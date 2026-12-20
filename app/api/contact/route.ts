@@ -141,7 +141,7 @@ export async function POST(req: NextRequest) {
                       </tr>
                       <tr>
                         <td style="padding:26px 30px 10px;">
-                          <div style="font-size:22px;font-weight:800;color:#ffffff;line-height:1.3;">أرسل تفاصيل مشروعك وسنتواصل معك</div>
+                          <div style="font-size:22px;font-weight:800;color:#ffffff;line-height:1.3;">طلب مشروع جديد</div>
                           <div style="font-size:12px;color:#71717a;margin-top:6px;">${escapeHtml(receivedAt)}</div>
                         </td>
                       </tr>
