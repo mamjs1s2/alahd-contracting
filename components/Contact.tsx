@@ -38,6 +38,7 @@ export default function Contact() {
       email: data.get("email"),
       projectType: data.get("projectType"),
       message: data.get("message"),
+      website: data.get("website"),
     };
 
     try {
@@ -118,6 +119,14 @@ export default function Contact() {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
                 <div>
                   <label className="block text-xs font-bold text-slate-300 mb-2">الاسم *</label>
                   <input

@@ -38,6 +38,10 @@ export async function POST(req: NextRequest) {
     }
 
     const fields = body as Record<string, unknown>;
+    if (typeof fields.website === "string" && fields.website.trim()) {
+      return NextResponse.json({ ok: true });
+    }
+
     const name = typeof fields.name === "string" ? normalizeContactName(fields.name) : "";
     const phone = typeof fields.phone === "string" ? normalizeEgyptianMobile(fields.phone) : null;
     const email = typeof fields.email === "string" ? fields.email.trim() : "";
