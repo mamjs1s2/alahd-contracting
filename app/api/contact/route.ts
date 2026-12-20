@@ -1,13 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import { isValidContactName, normalizeContactName, normalizeEgyptianMobile } from "@/lib/contact-validation";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const smtpPort = Number(process.env.SMTP_PORT || "465");
+const smtpSecure = smtpPort === 465;
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST || "smtp.gmail.com",
+  port: smtpPort,
+  secure: smtpSecure,
+  auth: process.env.SMTP_USER && process.env.SMTP_PASS
+    ? {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      }
+    : undefined,
+});
 
 export async function POST(req: NextRequest) {
   try {
@@ -49,11 +61,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "send-failed" }, { status: 500 });
     }
 
-    // 2. إرسال البريد الإلكتروني عبر خدمة Resend السحابية الآمنة
+    // 2. إرسال البريد الإلكتروني عبر SMTP
     try {
-      await resend.emails.send({
-        from: 'Al-Ahad Contact <onboarding@resend.dev>',
-        to: process.env.CONTACT_TO || 'levinhomahmoud@gmail.com',
+      await transporter.sendMail({
+        from: `Al-Ahad Contact <${process.env.SMTP_USER || "levinhomahmoud@gmail.com"}>`,
+        to: process.env.CONTACT_TO || "levinhomahmoud@gmail.com",
         replyTo: email || undefined,
         subject: `طلب مشروع جديد من الموقع: ${name}`,
         html: `
@@ -71,7 +83,7 @@ export async function POST(req: NextRequest) {
         `,
       });
     } catch (emailErr) {
-      console.error("Resend email failed, but data saved to DB:", emailErr);
+      console.error("SMTP email failed, but data saved to DB:", emailErr);
       // لن نوقف العملية لو فشل الإرسال لأن البيانات خُزنت في القاعدة بنجاح
     }
 
