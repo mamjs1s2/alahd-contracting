@@ -77,6 +77,11 @@ export async function POST(req: NextRequest) {
       const safeEmail = escapeHtml(email || "غير محدد");
       const safeProjectType = escapeHtml(projectType);
       const safeMessage = escapeHtml(message || "لا توجد تفاصيل إضافية").replace(/\n/g, "<br>");
+      const receivedAt = new Intl.DateTimeFormat("ar-EG", {
+        dateStyle: "full",
+        timeStyle: "short",
+        timeZone: "Africa/Cairo",
+      }).format(new Date());
 
       await transporter.sendMail({
         from: `Al-Ahad Contact <${process.env.SMTP_USER || "levinhomahmoud@gmail.com"}>`,
@@ -95,51 +100,93 @@ export async function POST(req: NextRequest) {
         html: `
           <!doctype html>
           <html lang="ar" dir="rtl">
-            <body style="margin:0;padding:0;background:#f3f4f6;font-family:Tahoma,Arial,sans-serif;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f6;padding:32px 12px;">
+            <body style="margin:0;padding:0;background:#080b12;font-family:Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#080b12;background-image:linear-gradient(135deg,#080b12 0%,#111827 55%,#080b12 100%);padding:44px 12px;">
                 <tr>
                   <td align="center">
-                    <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5e7eb;">
+                    <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background:#111827;border-radius:24px;overflow:hidden;border:1px solid #263244;box-shadow:0 24px 80px rgba(0,0,0,.42);">
                       <tr>
-                        <td style="background:#111827;padding:28px 32px;border-bottom:4px solid #d97706;">
-                          <div style="color:#fbbf24;font-size:13px;font-weight:700;letter-spacing:1px;">العهد الصناعي</div>
-                          <div style="color:#ffffff;font-size:24px;font-weight:700;margin-top:8px;">طلب تواصل جديد</div>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td style="padding:28px 32px 20px;color:#111827;">
-                          <p style="margin:0 0 20px;color:#6b7280;font-size:14px;line-height:1.8;">تم استلام طلب جديد من نموذج التواصل بالموقع.</p>
-                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                        <td style="padding:0;">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0d111b;">
                             <tr>
-                              <td width="34%" style="padding:13px 14px;background:#f9fafb;border:1px solid #e5e7eb;color:#6b7280;font-size:13px;font-weight:700;">الاسم</td>
-                              <td style="padding:13px 14px;border:1px solid #e5e7eb;color:#111827;font-size:14px;">${safeName}</td>
+                              <td style="height:5px;background:#dca43a;font-size:0;line-height:0;"></td>
                             </tr>
+                          </table>
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                             <tr>
-                              <td style="padding:13px 14px;background:#f9fafb;border:1px solid #e5e7eb;color:#6b7280;font-size:13px;font-weight:700;">الهاتف</td>
-                              <td style="padding:13px 14px;border:1px solid #e5e7eb;color:#111827;font-size:14px;direction:ltr;text-align:right;">${safePhone}</td>
-                            </tr>
-                            <tr>
-                              <td style="padding:13px 14px;background:#f9fafb;border:1px solid #e5e7eb;color:#6b7280;font-size:13px;font-weight:700;">البريد الإلكتروني</td>
-                              <td style="padding:13px 14px;border:1px solid #e5e7eb;color:#111827;font-size:14px;">${safeEmail}</td>
-                            </tr>
-                            <tr>
-                              <td style="padding:13px 14px;background:#f9fafb;border:1px solid #e5e7eb;color:#6b7280;font-size:13px;font-weight:700;">نوع المشروع</td>
-                              <td style="padding:13px 14px;border:1px solid #e5e7eb;color:#111827;font-size:14px;">${safeProjectType}</td>
+                              <td style="padding:34px 38px 28px;">
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                                  <tr>
+                                    <td align="right" style="vertical-align:middle;">
+                                      <div style="color:#dca43a;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">AL-AHAD INDUSTRIAL</div>
+                                      <div style="color:#f8fafc;font-size:30px;font-weight:800;line-height:1.35;margin-top:8px;">طلب مشروع جديد</div>
+                                    </td>
+                                    <td width="78" align="left" style="vertical-align:top;">
+                                      <div style="display:inline-block;width:58px;height:58px;background:#dca43a;border-radius:18px;text-align:center;color:#111827;font-size:26px;font-weight:800;line-height:58px;">ع</div>
+                                    </td>
+                                  </tr>
+                                </table>
+                                <table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:22px;">
+                                  <tr>
+                                    <td style="background:#182235;border:1px solid #2b374a;border-radius:999px;padding:8px 13px;color:#f3c969;font-size:12px;font-weight:700;">● طلب وارد</td>
+                                    <td width="10"></td>
+                                    <td style="color:#94a3b8;font-size:12px;">${escapeHtml(receivedAt)}</td>
+                                  </tr>
+                                </table>
+                              </td>
                             </tr>
                           </table>
                         </td>
                       </tr>
                       <tr>
-                        <td style="padding:0 32px 28px;color:#111827;">
-                          <div style="padding:16px 18px;background:#fffbeb;border-right:4px solid #d97706;border-radius:8px;">
-                            <div style="margin-bottom:8px;color:#92400e;font-size:13px;font-weight:700;">تفاصيل الطلب</div>
-                            <div style="color:#374151;font-size:14px;line-height:1.9;">${safeMessage}</div>
-                          </div>
+                        <td style="padding:0 38px 30px;">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                            <tr>
+                              <td width="49%" style="padding:18px;background:#182235;border:1px solid #263244;border-radius:16px;vertical-align:top;">
+                                <div style="color:#8090a5;font-size:11px;font-weight:700;margin-bottom:8px;">الاسم الكامل</div>
+                                <div style="color:#f8fafc;font-size:16px;font-weight:800;">${safeName}</div>
+                              </td>
+                              <td width="2%"></td>
+                              <td width="49%" style="padding:18px;background:#182235;border:1px solid #263244;border-radius:16px;vertical-align:top;">
+                                <div style="color:#8090a5;font-size:11px;font-weight:700;margin-bottom:8px;">رقم التواصل</div>
+                                <div style="color:#f8fafc;font-size:16px;font-weight:800;direction:ltr;text-align:right;">${safePhone}</div>
+                              </td>
+                            </tr>
+                            <tr><td height="12" colspan="3"></td></tr>
+                            <tr>
+                              <td width="49%" style="padding:18px;background:#182235;border:1px solid #263244;border-radius:16px;vertical-align:top;">
+                                <div style="color:#8090a5;font-size:11px;font-weight:700;margin-bottom:8px;">البريد الإلكتروني</div>
+                                <div style="color:#f8fafc;font-size:14px;">${safeEmail}</div>
+                              </td>
+                              <td width="2%"></td>
+                              <td width="49%" style="padding:18px;background:#182235;border:1px solid #263244;border-radius:16px;vertical-align:top;">
+                                <div style="color:#8090a5;font-size:11px;font-weight:700;margin-bottom:8px;">نوع المشروع</div>
+                                <div style="color:#f3c969;font-size:15px;font-weight:800;">${safeProjectType}</div>
+                              </td>
+                            </tr>
+                          </table>
                         </td>
                       </tr>
                       <tr>
-                        <td style="padding:16px 32px;background:#f9fafb;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:12px;text-align:center;">
-                          رسالة آلية من نموذج التواصل بموقع العهد الصناعي
+                        <td style="padding:0 38px 38px;">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f8fafc;border-radius:18px;border:1px solid #e2e8f0;">
+                            <tr>
+                              <td style="padding:22px 24px;">
+                                <div style="color:#a16207;font-size:12px;font-weight:800;margin-bottom:10px;">تفاصيل الطلب</div>
+                                <div style="color:#1e293b;font-size:15px;line-height:2;">${safeMessage}</div>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding:18px 38px;background:#0d111b;border-top:1px solid #263244;">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                            <tr>
+                              <td align="right" style="color:#64748b;font-size:11px;">العهد الصناعي</td>
+                              <td align="left" style="color:#dca43a;font-size:11px;font-weight:700;">طلب تواصل رسمي</td>
+                            </tr>
+                          </table>
                         </td>
                       </tr>
                     </table>
